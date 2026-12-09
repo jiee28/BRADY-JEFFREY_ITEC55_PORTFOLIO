@@ -72,7 +72,7 @@ if (startId && document.getElementById(startId) && startId !== (currentPage && c
     updateArrows(currentPage ? currentPage.id : DEFAULT_PAGE);
 }
 
-//YEAR FOOTER
+//YEAR FOOT
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
