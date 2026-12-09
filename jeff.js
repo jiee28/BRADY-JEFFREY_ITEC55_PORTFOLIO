@@ -1,14 +1,16 @@
 const navLinks = document.querySelectorAll(".navbar a[href^='#']");
-const sections = Array.from(navLinks)
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+const pages = Array.from(document.querySelectorAll(".page"));
+const DEFAULT_PAGE = "home";
+const FADE_OUT_MS = 200;
 
-let isManualScroll = false;
-let manualScrollTimer = null;
+const prevBtn = document.getElementById("prev-page");
+const nextBtn = document.getElementById("next-page");
+const order = Array.from(navLinks).map((l) => l.getAttribute("href").slice(1));
+
+let currentPage = null;
+let switchTimer = null;
 
 function setActiveLink(id) {
-    if (!id) return;
-
     navLinks.forEach((link) => {
         const isMatch = link.getAttribute("href") === `#${id}`;
         link.classList.toggle("active", isMatch);
@@ -20,71 +22,59 @@ function setActiveLink(id) {
     });
 }
 
-function updateActiveSectionFromScroll() {
-    if (isManualScroll || !sections.length) return;
-
-    const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-    if (nearBottom) {
-        setActiveLink(sections[sections.length - 1].id);
-        return;
-    }
-
-    const scrollMarker = window.scrollY + window.innerHeight * 0.28;
-    let currentSection = sections[0];
-
-    for (const section of sections) {
-        if (section.offsetTop <= scrollMarker) {
-            currentSection = section;
-        }
-    }
-
-    setActiveLink(currentSection.id);
+function updateArrows(id) {
+    const i = order.indexOf(id);
+    if (prevBtn) prevBtn.disabled = i <= 0;
+    if (nextBtn) nextBtn.disabled = i === -1 || i >= order.length - 1;
 }
 
-navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-        const targetId = link.getAttribute("href").slice(1);
-        setActiveLink(targetId);
+function goRelative(step) {
+    const i = order.indexOf(currentPage ? currentPage.id : DEFAULT_PAGE);
+    const target = order[i + step];
+    if (target) location.hash = target;
+}
 
-        // Temporarily lock active state during smooth scroll so intermediate sections don't flicker
-        isManualScroll = true;
-        clearTimeout(manualScrollTimer);
-        manualScrollTimer = setTimeout(() => {
-            isManualScroll = false;
-            updateActiveSectionFromScroll();
-        }, 700);
-    });
-});
+prevBtn?.addEventListener("click", () => goRelative(-1));
+nextBtn?.addEventListener("click", () => goRelative(1));
 
-window.addEventListener("scroll", updateActiveSectionFromScroll, { passive: true });
-window.addEventListener("resize", updateActiveSectionFromScroll, { passive: true });
-window.addEventListener("hashchange", () => {
-    const hashId = location.hash.slice(1);
-    if (hashId) {
-        setActiveLink(hashId);
+function showPage(id) {
+    const next = pages.find((p) => p.id === id) || document.getElementById(DEFAULT_PAGE);
+    if (!next || next === currentPage) return;
+
+    clearTimeout(switchTimer);
+    setActiveLink(next.id);
+    updateArrows(next.id);
+
+    const reveal = () => {
+        pages.forEach((p) => p.classList.remove("active", "leaving"));
+        next.classList.add("active");
+        currentPage = next;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+
+    if (currentPage) {
+        currentPage.classList.add("leaving");
+        switchTimer = setTimeout(reveal, FADE_OUT_MS);
+    } else {
+        reveal();
     }
-});
+}
 
-// Initialize on load (respects URL hash if present)
-const initialHash = location.hash.slice(1);
-if (initialHash && document.getElementById(initialHash)) {
-    setActiveLink(initialHash);
+window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
+
+//START PAGE
+currentPage = pages.find((p) => p.classList.contains("active")) || null;
+const startId = location.hash.slice(1);
+if (startId && document.getElementById(startId) && startId !== (currentPage && currentPage.id)) {
+    showPage(startId);
 } else {
-    updateActiveSectionFromScroll();
+    setActiveLink(currentPage ? currentPage.id : DEFAULT_PAGE);
+    updateArrows(currentPage ? currentPage.id : DEFAULT_PAGE);
 }
 
-// Keep footer year current
+//YEAR FOOTER
 const yearEl = document.getElementById("year");
 if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
 }
 
-// Copy contact details
-document.getElementById("copy-email")?.addEventListener("click", async () => {
-    await navigator.clipboard.writeText("jeffrey.brady@cvsu.edu.ph");
-});
-
-document.getElementById("copy-github")?.addEventListener("click", async () => {
-    await navigator.clipboard.writeText("https://github.com/jiee28");
-});
