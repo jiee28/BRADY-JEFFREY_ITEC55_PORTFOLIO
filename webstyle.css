@@ -1,16 +1,12 @@
 @font-face {
     font-family: "Minecraft";
     src: url("./FONTS/Minecraft.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Dekko";
     src: url("./FONTS/Dekko-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
     font-display: swap;
 }
 
@@ -60,33 +56,52 @@ span {
     color: var(--main-color);
 }
 
-img,
-video,
-iframe {
+img, video, iframe {
     max-width: 100%;
 }
 
-/* ICONS */
+h2 {
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-weight: 700;
+    margin-bottom: 1.6rem;
+}
+
+h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: clamp(2rem, 2.5vw, 2.4rem);
+    color: var(--main-color);
+    margin: 2.5rem 0 1.5rem;
+}
+
+h4 .material-symbols-rounded {
+    font-size: 2.4rem;
+}
+
+p {
+    font-family: "Dekko";
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+}
+
+/* icons */
 .material-symbols-rounded {
-    font-family: 'Material Symbols Rounded' !important;
+    font-family: "Material Symbols Rounded" !important;
     font-weight: normal;
     font-style: normal;
     font-size: 2rem;
     line-height: 1;
-    letter-spacing: normal;
-    text-transform: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
-    direction: ltr;
-    -webkit-font-smoothing: antialiased;
     color: inherit;
-    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
     transition: font-variation-settings 0.25s ease;
 }
 
-/* NAVIGATION */
+/* nav bar */
 .nav-dock {
     position: fixed;
     inset: auto 0 0;
@@ -103,8 +118,7 @@ iframe {
     pointer-events: auto;
 }
 
-.navbar,
-.nav-arrow {
+.navbar, .nav-arrow {
     background: rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -120,7 +134,6 @@ iframe {
     padding: 0.85rem 1.6rem;
     width: fit-content;
     max-width: 100%;
-    min-width: 0;
     border-radius: 999px;
 }
 
@@ -156,7 +169,7 @@ iframe {
 
 .navbar a.active .material-symbols-rounded,
 .navbar a:hover .material-symbols-rounded {
-    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
 .nav-arrow {
@@ -184,7 +197,7 @@ iframe {
 }
 
 .nav-arrow:hover:not(:disabled) .material-symbols-rounded {
-    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 20;
 }
 
 .nav-arrow:disabled {
@@ -196,9 +209,8 @@ iframe {
     color: inherit;
 }
 
-/* PAGES & SECS */
-section,
-section.page {
+/* pages & sections */
+section, section.page {
     width: 100%;
     padding: 5rem 6% 7rem;
 }
@@ -226,19 +238,12 @@ body .page:not(.active) {
     to { opacity: 0; transform: translateY(-8px); }
 }
 
-.home,
-.about-content,
-.others,
-#contacts > h2,
-#contacts > p,
-.contact-list {
+.home, .about-content, .others, #contacts > h2, #contacts > p, .contact-list {
     max-width: var(--container-max);
     margin-inline: auto;
 }
 
-.about,
-.others,
-#contacts {
+.about, .others, #contacts {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -246,10 +251,9 @@ body .page:not(.active) {
     align-items: stretch;
 }
 
-/* bahay */
+/* bahay kohh*/
 .home {
     min-height: 100vh;
-    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6rem;
@@ -261,7 +265,6 @@ body .page:not(.active) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    text-align: left;
 }
 
 .home-content h1 {
@@ -301,7 +304,7 @@ body .page:not(.active) {
     transform: scale(1.03);
 }
 
-/* tungkol saken */
+/* akohh */
 .about {
     justify-content: space-between;
     gap: 6rem;
@@ -314,9 +317,6 @@ body .page:not(.active) {
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
-    font-weight: 700;
-    margin-bottom: 1.6rem;
 }
 
 .about-content h2:not(:first-child) {
@@ -327,19 +327,15 @@ body .page:not(.active) {
 .about-content h2 .material-symbols-rounded {
     color: var(--main-color);
     font-size: 2.8rem;
-    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 28;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 28;
 }
 
-.about-content p,
-.hobbies-list li {
-    font-family: "Dekko";
+.about-content p, .hobbies-list li {
     font-size: clamp(1.5rem, 1.8vw, 1.7rem);
     line-height: 1.7;
 }
 
 .about-content p {
-    color: var(--muted);
-    margin-bottom: 1.6rem;
     max-width: 75ch;
 }
 
@@ -352,6 +348,7 @@ body .page:not(.active) {
     display: flex;
     align-items: center;
     gap: 1.1rem;
+    font-family: "Dekko";
     color: var(--text-color);
     margin-bottom: 1rem;
 }
@@ -362,34 +359,14 @@ body .page:not(.active) {
     flex-shrink: 0;
 }
 
-/* ===== OTHERS (SKILLS & CERTIFICATES) ===== */
+/* othirss */
 .others h2 {
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
     margin-bottom: 2rem;
 }
 
-.others h4 {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-size: clamp(2rem, 2.5vw, 2.4rem);
-    color: var(--main-color);
-    margin: 2.5rem 0 1.5rem;
-}
-
-.others h4 .material-symbols-rounded {
-    font-size: 2.4rem;
-}
-
-.others p,
-.certificate-intro {
-    font-family: "Dekko";
+.others p, .certificate-intro {
     font-size: 1.45rem;
     margin-bottom: 2rem;
-}
-
-.certificate-intro {
-    color: var(--muted);
 }
 
 .skill-bars {
@@ -401,10 +378,6 @@ body .page:not(.active) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 2.2rem 4rem;
-}
-
-.skill-bars .bar {
-    min-width: 0;
 }
 
 .skill-bars .bar .info {
@@ -442,11 +415,9 @@ body .page:not(.active) {
 }
 
 .progress-line.java span { width: 50%; }
-.progress-line.cpp span  { width: 45%; }
-.progress-line.net span  { width: 40%; }
-.progress-line.html span,
-.progress-line.css span,
-.progress-line.js span   { width: 75%; }
+.progress-line.cpp span { width: 45%; }
+.progress-line.net span { width: 40%; }
+.progress-line.html span, .progress-line.css span, .progress-line.js span { width: 75%; }
 
 .certificate-heading {
     margin-top: 4rem !important;
@@ -460,7 +431,6 @@ body .page:not(.active) {
     overflow-x: auto;
     padding: 0.5rem 0 1.5rem;
     scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
 }
 
 .certificate-card {
@@ -516,8 +486,6 @@ body .page:not(.active) {
 }
 
 .webinar-info p {
-    font-family: "Dekko";
-    color: var(--muted);
     font-size: 1.3rem;
     margin-bottom: 1.2rem;
 }
@@ -540,7 +508,7 @@ body .page:not(.active) {
     transform: translateY(-2px);
 }
 
-/* contact */
+/* contacts */
 #contacts {
     min-height: auto;
     justify-content: flex-start;
@@ -551,14 +519,11 @@ body .page:not(.active) {
 }
 
 #contacts > h2 {
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
     margin-bottom: 0.6rem;
 }
 
 #contacts > p {
-    font-family: "Dekko";
     font-size: 1.6rem;
-    color: var(--muted);
 }
 
 .contact-list {
@@ -570,7 +535,6 @@ body .page:not(.active) {
 }
 
 .contact-list li {
-    min-width: 0;
     padding: 2rem;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--line);
@@ -636,7 +600,7 @@ body .page:not(.active) {
     transform: translateY(-3px);
 }
 
-/* credits */
+/* footer */
 .site-footer {
     margin-top: auto;
     padding: 2.4rem 6% 10rem;
@@ -647,23 +611,20 @@ body .page:not(.active) {
     font-size: 1.4rem;
 }
 
-/* responsive */
+/*tablit*/
 @media (max-width: 900px) {
     .home {
         flex-direction: column-reverse;
         justify-content: center;
         text-align: center;
         gap: 3.5rem;
-        padding-top: 12rem;
     }
 
     .home-content {
         align-items: center;
-        text-align: center;
     }
 
     .home-img {
-        flex: 0 0 auto;
         justify-content: center;
         width: 100%;
     }
@@ -677,21 +638,15 @@ body .page:not(.active) {
         min-height: auto;
     }
 
-    .about-content {
-        width: 100%;
-        margin-inline: 0;
-    }
-
-    .skill-bars,
-    .contact-list {
+    .skill-bars, .contact-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem;
     }
 }
 
+/* cp */
 @media (max-width: 600px) {
-    section,
-    section.page {
+    section, section.page {
         padding: 4rem 5% 5rem;
     }
 
@@ -738,54 +693,28 @@ body .page:not(.active) {
         min-height: auto;
     }
 
-    .about {
-        display: block;
-        min-height: auto;
-    }
-
     .about-content h2 {
         flex-wrap: wrap;
         font-size: 2.5rem;
     }
 
-    .about-content p {
+    .about-content p, .hobbies-list li {
         max-width: 100%;
         font-size: 1.5rem;
     }
 
-    .hobbies-list li {
-        font-size: 1.5rem;
-    }
+    .others h2 { font-size: 2.6rem; }
+    .others h4 { font-size: 2rem; }
 
-    .others h2 {
-        font-size: 2.6rem;
-    }
-
-    .others h4 {
-        font-size: 2rem;
-    }
-
-    .skill-bars {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 2rem;
-    }
-
-    .contact-list {
+    .skill-bars, .contact-list {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
     }
 
-    .contact-list li {
-        overflow-wrap: anywhere;
-    }
-
-    .certificate-card {
-        flex-basis: 82vw;
-    }
-
-    #contacts {
-        padding-bottom: 3rem;
-    }
+    .skill-bars { padding: 2rem; }
+    .contact-list li { overflow-wrap: anywhere; }
+    .certificate-card { flex-basis: 82vw; }
+    #contacts { padding-bottom: 3rem; }
 
     .site-footer {
         padding: 2rem 5% 9.5rem;
@@ -794,18 +723,5 @@ body .page:not(.active) {
 }
 
 @media (max-width: 380px) {
-    .nav-label {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .certificate-card,
-    .certificate-img,
-    .webinar-info .btn,
-    .page.active,
-    .page.leaving {
-        animation: none;
-        transition: none;
-    }
+    .nav-label { display: none; }
 }
