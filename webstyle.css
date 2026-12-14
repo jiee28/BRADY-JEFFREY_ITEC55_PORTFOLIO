@@ -246,7 +246,7 @@ body .page:not(.active) {
     align-items: stretch;
 }
 
-/* ===== HOME ===== */
+/* bahay */
 .home {
     min-height: 100vh;
     display: flex;
@@ -301,7 +301,7 @@ body .page:not(.active) {
     transform: scale(1.03);
 }
 
-/* ABOUT */
+/* tungkol saken */
 .about {
     justify-content: space-between;
     gap: 6rem;
@@ -540,7 +540,7 @@ body .page:not(.active) {
     transform: translateY(-2px);
 }
 
-/*CONTACTS*/
+/* contact */
 #contacts {
     min-height: auto;
     justify-content: flex-start;
@@ -636,7 +636,7 @@ body .page:not(.active) {
     transform: translateY(-3px);
 }
 
-/* FOOTER */
+/* credits */
 .site-footer {
     margin-top: auto;
     padding: 2.4rem 6% 10rem;
@@ -647,7 +647,7 @@ body .page:not(.active) {
     font-size: 1.4rem;
 }
 
-/* RESPONSIVENESS */
+/* responsive */
 @media (max-width: 900px) {
     .home {
         flex-direction: column-reverse;
