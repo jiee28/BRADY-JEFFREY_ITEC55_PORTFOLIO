@@ -634,7 +634,7 @@ body .page:not(.active) {
     transform: translateY(-3px);
 }
 
-/* footer */
+/* cridits sa paa */
 .site-footer {
     margin-top: auto;
     padding: 2.4rem var(--page-pad-x) var(--dock-space);
@@ -737,9 +737,15 @@ body .page:not(.active) {
         gap: 1.5rem;
     }
 
-    .contact-list li { overflow-wrap: anywhere; }
-    .certificate-card { flex-basis: 82vw; }
-    #contacts { padding-bottom: var(--dock-space); }
+    .contact-list li { 
+      overflow-wrap: anywhere; 
+    }
+    .certificate-card { 
+      flex-basis: 82vw; 
+    }
+    #contacts { 
+      padding-bottom: var(--dock-space); 
+    }
 }
 
 @media (min-width: 601px) and (max-width: 1024px) {
@@ -780,7 +786,9 @@ body .page:not(.active) {
         --fs-h2: clamp(2.2rem, 4.6vh, 3rem);
     }
 
-    section, section.page { padding-top: 3rem; }
+    section, section.page { 
+      padding-top: 3rem; 
+    }
 
     .home {
         padding-top: 4rem;
@@ -792,19 +800,33 @@ body .page:not(.active) {
         width: min(100%, 26vh);
     }
 
-    .about, .others, #contacts { min-height: auto; }
+    .about, .others, #contacts { 
+      min-height: auto; 
+    }
 
-    .navbar { padding: 0.45rem 0.7rem; }
-    .navbar a { padding: 0.45rem 0.9rem; }
+    .navbar { 
+      padding: 0.45rem 0.7rem; 
+    }
+    .navbar a { 
+      padding: 0.45rem 0.9rem; 
+    }
 }
 
 @media (min-aspect-ratio: 21/9) {
-    :root { --container-max: 90rem; }
+    :root { 
+      --container-max: 90rem; 
+    }
 }
 
 /* motion*/
 @media (prefers-reduced-motion: reduce) {
-    * { scroll-behavior: auto !important; }
-    .page.active, .page.leaving { animation: none; }
-    * { transition-duration: 0.01ms !important; }
+    * { 
+      scroll-behavior: auto !important; 
+      }
+    .page.active, .page.leaving { 
+      animation: none; 
+    }
+    * {
+      transition-duration: 0.01ms !important; 
+      }
 }
